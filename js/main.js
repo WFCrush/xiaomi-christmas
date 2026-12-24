@@ -100,6 +100,77 @@
   }
 
   /* =============================================================
+     0.5 · 背景音乐（默认开启，右上角可关闭）
+     ============================================================= */
+  function initMusic() {
+    const audio = $('#bgMusic');
+    const btn = $('#musicToggle');
+    const state = $('#musicState');
+    if (!audio || !btn) return;
+    let userPaused = false;
+    let waitingGesture = false;
+    try { userPaused = sessionStorage.getItem('xm-music-off') === '1'; } catch (e) {}
+
+    function paint() {
+      const on = !audio.paused && !audio.ended;
+      btn.classList.toggle('playing', on);
+      btn.classList.toggle('off', !on && !waitingGesture);
+      btn.classList.toggle('pending', waitingGesture);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? '关闭背景音乐' : (waitingGesture ? '点击任意处开始播放背景音乐' : '开启背景音乐'));
+      if (state) state.textContent = on ? '开' : (waitingGesture ? '待播' : '关');
+    }
+
+    function tryPlay() {
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { userPaused = false; waitingGesture = false; paint(); }).catch(() => {
+          // 浏览器拦截自动播放：保持“待播”状态，等用户第一次交互后补播
+          if (!userPaused) { waitingGesture = true; armGesture(); }
+          paint();
+        });
+      }
+    }
+
+    function armGesture() {
+      const resume = () => {
+        document.removeEventListener('pointerdown', resume, true);
+        document.removeEventListener('touchstart', resume, true);
+        document.removeEventListener('keydown', resume, true);
+        if (!userPaused && audio.paused) tryPlay();
+      };
+      document.addEventListener('pointerdown', resume, true);
+      document.addEventListener('touchstart', resume, true);
+      document.addEventListener('keydown', resume, true);
+    }
+
+    btn.addEventListener('click', () => {
+      if (audio.paused) {
+        userPaused = false; waitingGesture = false;
+        try { sessionStorage.removeItem('xm-music-off'); } catch (e) {}
+        tryPlay();
+      } else {
+        userPaused = true;
+        try { sessionStorage.setItem('xm-music-off', '1'); } catch (e) {}
+        audio.pause();
+        paint();
+      }
+    });
+
+    audio.addEventListener('play', paint);
+    audio.addEventListener('pause', paint);
+    audio.addEventListener('ended', paint);
+    audio.addEventListener('error', paint);
+
+    // 默认开启：用户本次会话没有手动关过，就立刻尝试播放
+    if (!userPaused) {
+      tryPlay();
+    } else {
+      paint();
+    }
+  }
+
+  /* =============================================================
      1 · 信封打开
      ============================================================= */
   function initEnvelope() {
@@ -836,6 +907,7 @@
      ============================================================= */
   function boot() {
     initSky();
+    initMusic();
     initEnvelope();
     initLetters();
     initScroll();
