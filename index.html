@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08145A">
+<title>给小米的圣诞树 · 潇</title>
+<meta name="description" content="一棵用 13,365 条消息点亮的圣诞树，从西安到北京，两千公里。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1a6b'/%3E%3Cpath d='M32 10l13 20H19z' fill='%23f4c76a'/%3E%3Cpath d='M32 24l17 24H15z' fill='%23f4c76a'/%3E%3Crect x='29' y='46' width='6' height='8' fill='%23b9384a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/wenkai-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/wenkai-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <canvas id="stars"></canvas>
+  <canvas id="snow"></canvas>
+  <div class="aurora"></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="dots" aria-label="章节导航">
+  <a href="#top" aria-label="开场"></a>
+  <a href="#tree" aria-label="消息圣诞树"></a>
+  <a href="#letters" aria-label="13,365 封信"></a>
+  <a href="#distance" aria-label="两千公里"></a>
+  <a href="#wish" aria-label="许愿"></a>
+</nav>
+
+<main>
+
+  <!-- ============ 01 · 开场：信封 ============ -->
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="hero-kicker">2026 · 平安夜 · 写给小米</p>
+      <h1 class="hero-title">
+        <span class="t-line">寄往北京的一棵圣诞树</span>
+      </h1>
+      <p class="hero-sub">从西安出发，两千公里，走了 117 天，还在路上。</p>
+    </div>
+
+    <div class="envelope-stage">
+      <button class="envelope" id="openBtn" aria-label="打开信封">
+        <span class="env-back"></span>
+        <span class="env-letter">
+          <span class="env-letter-lines">
+            <i>小米：</i>
+            <i>昨天你说，圣诞树做个简单的就行。</i>
+            <i>可我想了想，</i>
+            <i>太简单的，配不上你。</i>
+          </span>
+        </span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal">潇</span>
+        <span class="env-hint">点开信封</span>
+      </button>
+      <p class="envelope-caption">里面装的不是信，是 13,365 个光点。</p>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span>往下滑</span>
+      <i></i>
+    </div>
+  </section>
+
+  <!-- ============ 02 · 消息圣诞树 ============ -->
+  <section class="tree-section" id="tree">
+    <header class="sec-head">
+      <p class="sec-eyebrow">12 月 23 日 13:29 · 你回我</p>
+      <h2 class="sec-title">「圣诞树做个简单的就行」</h2>
+    </header>
+
+    <div class="tree-wrap">
+      <canvas id="treeCanvas" role="img" aria-label="由一万三千多个光点组成的圣诞树，每一颗光点对应一条我们的聊天消息"></canvas>
+
+      <div class="tree-hud">
+        <div class="hud-item">
+          <b id="hudCount">0</b>
+          <span>条消息</span>
+        </div>
+        <div class="hud-item">
+          <b id="hudDays">117</b>
+          <span>天</span>
+        </div>
+        <div class="hud-item hud-tip">
+          <span>点一下树上的光</span>
+        </div>
+      </div>
+
+      <div class="tree-legend">
+        <span><i class="lg lg-gold"></i>我说的话</span>
+        <span><i class="lg lg-rose"></i>你说的话</span>
+      </div>
+
+      <div class="tree-actions">
+        <button id="lightAllBtn" class="btn-ghost">全部点亮</button>
+        <button id="replayBtn" class="btn-ghost">再看一遍</button>
+      </div>
+
+      <div class="tooltip" id="treeTip" role="status" aria-live="polite"></div>
+    </div>
+
+    <p class="tree-note">
+      每一个光点，都是你说过或我说过的一句话。<br>
+      你说得比我多一点——7857 颗属于你，5508 颗属于我。
+    </p>
+  </section>
+
+  <!-- ============ 03 · 十三段话 ============ -->
+  <section class="letters" id="letters">
+    <header class="sec-head">
+      <p class="sec-eyebrow">从 13,365 句里，挑出 13 句</p>
+      <h2 class="sec-title">时间替我们记下的</h2>
+    </header>
+    <ol class="letter-list" id="letterList"></ol>
+    <p class="letters-foot">还有很多没放上来的，在树里，一格一格发着光。</p>
+  </section>
+
+  <!-- ============ 04 · 西安 → 北京 ============ -->
+  <section class="distance" id="distance">
+    <header class="sec-head">
+      <p class="sec-eyebrow">2026 年 9 月 13 日 · 你问我</p>
+      <h2 class="sec-title">「哥哥去哪都远，啥时候定居我心里呢」</h2>
+    </header>
+
+    <div class="map-wrap">
+      <svg id="routeSvg" class="route-svg" viewBox="0 0 1000 520" role="img" aria-label="从西安到北京的路线，直线距离约一千零六十公里，聊到两千公里">
+        <defs>
+          <linearGradient id="routeGrad" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#f4c76a"/>
+            <stop offset="1" stop-color="#f0a6b4"/>
+          </linearGradient>
+          <radialGradient id="cityGlow">
+            <stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/>
+            <stop offset=".35" stop-color="#f4c76a" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#f4c76a" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+
+        <!-- faint graticule -->
+        <g class="grid" stroke="#f4c76a" stroke-opacity=".07" stroke-width="1">
+          <path d="M0 130 H1000 M0 260 H1000 M0 390 H1000"/>
+          <path d="M200 0 V520 M400 0 V520 M600 0 V520 M800 0 V520"/>
+        </g>
+
+        <!-- journey path -->
+        <path id="journeyPath" d="M150 430 C 300 330, 420 360, 520 280 S 760 150, 845 105" fill="none" stroke="url(#routeGrad)" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 10" class="journey"/>
+        <path id="journeyGlow" d="M150 430 C 300 330, 420 360, 520 280 S 760 150, 845 105" fill="none" stroke="url(#routeGrad)" stroke-width="10" stroke-linecap="round" stroke-opacity=".12" filter="url(#soft)"/>
+
+        <!-- Xi'an -->
+        <g class="city city-xa" transform="translate(150 430)">
+          <circle r="46" fill="url(#cityGlow)"/>
+          <circle r="5" fill="#fff3c4"/>
+          <circle r="12" fill="none" stroke="#f4c76a" stroke-opacity=".55" class="pulse"/>
+          <text x="-6" y="46" class="city-name" text-anchor="start">西安 · 我</text>
+          <text x="-6" y="64" class="city-sub" text-anchor="start">34.27°N 108.95°E</text>
+        </g>
+
+        <!-- Beijing -->
+        <g class="city city-bj" transform="translate(845 105)">
+          <circle r="46" fill="url(#cityGlow)"/>
+          <circle r="5" fill="#fff3c4"/>
+          <circle r="12" fill="none" stroke="#f0a6b4" stroke-opacity=".6" class="pulse pulse-2"/>
+          <text x="10" y="48" class="city-name" text-anchor="end">北京 · 小米</text>
+          <text x="10" y="66" class="city-sub" text-anchor="end">39.90°N 116.41°E</text>
+        </g>
+
+        <!-- moving spark -->
+        <g id="spark" transform="translate(150 430)">
+          <circle r="20" fill="url(#cityGlow)" opacity=".8"/>
+          <circle r="3.5" fill="#fff9e6"/>
+        </g>
+      </svg>
+
+      <!-- real card -->
+      <div class="train-ticket" aria-label="一张从西安开往北京的心意车票">
+        <div class="ticket-main">
+          <div class="ticket-from">
+            <b>西安</b>
+            <span>Xi'an</span>
+          </div>
+          <div class="ticket-arrow" aria-hidden="true">
+            <svg viewBox="0 0 120 24"><path d="M2 12 H112 M104 5 l9 7 -9 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>G2026</span>
+          </div>
+          <div class="ticket-to">
+            <b>北京</b>
+            <span>Beijing</span>
+          </div>
+        </div>
+        <div class="ticket-meta">
+          <span>直线距离 约 1,060 km</span>
+          <span>你说 两千公里</span>
+          <span>从 9 月 13 日 起</span>
+        </div>
+        <div class="ticket-tear" aria-hidden="true"></div>
+        <div class="ticket-stub">
+          <span>乘车人：潇潇</span>
+          <span>目的地：小米身边</span>
+          <span>出发：等寒假</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="distance-facts">
+      <div class="fact">
+        <b>15</b>
+        <span>你说火车要 15 小时</span>
+      </div>
+      <div class="fact">
+        <b>2,000</b>
+        <span>你说「两千公里诶，好折腾」</span>
+      </div>
+      <div class="fact">
+        <b>1,060</b>
+        <span>地图上最直的那条线</span>
+      </div>
+    </div>
+
+    <div class="distance-notes">
+      <p class="note-her">「哥哥去哪都远，啥时候定居我心里呢」</p>
+      <p class="note-me">「你留好位置就行了。剩下的交给时间。」</p>
+    </div>
+  </section>
+
+  <!-- ============ 05 · 许愿 / 祝福 ============ -->
+  <section class="wish" id="wish">
+    <header class="sec-head">
+      <p class="sec-eyebrow">平安夜 · 许个愿</p>
+      <h2 class="sec-title">给宝贝的圣诞祝福</h2>
+    </header>
+
+    <div class="wish-grid">
+      <div class="wish-tree-wrap">
+        <canvas id="wishCanvas" aria-hidden="true"></canvas>
+        <p class="wish-tree-label">轻触树上的星星</p>
+      </div>
+
+      <div class="wish-copy">
+        <p class="wish-lead">
+          小米，<br>
+          圣诞快乐。
+        </p>
+        <p>
+          这棵树不简单——它有 13,365 个光点，每一个都是我们说过的一句话。<br>
+          你那里零下四度，我这里也很冷。两千公里，把冬天拉得很长。
+        </p>
+        <p>
+          但你说过，毕业就见家长，毕业前让朋友们都知道我的存在。<br>
+          你说时间还长，问我在哪读研。<br>
+          我记得。
+        </p>
+        <p class="wish-sign">
+          等寒假，等见面。<br>
+          <b>你的潇</b>
+        </p>
+
+        <button id="secretBtn" class="btn-ghost secret-btn">树里藏了一句话</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>2026.12.24 · 平安夜 · 写于西安</p>
+    <p class="foot-small">13,365 / 13,365 个光点，一个都不少。</p>
+  </footer>
+</main>
+
+<!-- 神秘彩蛋 -->
+<div class="modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle" hidden>
+  <div class="modal-card">
+    <button class="modal-close" id="secretClose" aria-label="关闭">×</button>
+    <p class="modal-eyebrow">树里藏着的话</p>
+    <h3 id="secretTitle">等你来北京<br>或者我去找你</h3>
+    <p class="modal-p">两千公里不是距离，是我想去见你的长度。</p>
+    <p class="modal-p">毕业就见家长，这句话我可记下了。</p>
+    <p class="modal-sign">—— 潇潇</p>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
